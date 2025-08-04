@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tic Tac Toe Game</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+    color: #fff;
+    margin: 0;
+  }
+
+  h1 {
+    margin-bottom: 5px;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }
+
+  #adminInstructionLabel {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+  }
+
+  #adminInstructionBox {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,235,59,0.9);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 8px 0 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffeb3b;
+    min-height: 44px;
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+
+  #message {
+    background: #ff4444cc;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    width: 360px;
+    max-width: 90vw;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 0 15px #ff4444aa;
+    display: none;
+    user-select: none;
+  }
+
+  #game {
+    display: grid;
+    grid-template-columns: repeat(3, 130px);
+    grid-template-rows: repeat(3, 130px);
+    gap: 15px;
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    user-select: none;
+  }
+
+  .cell {
+    background: #ffffffdd;
+    border-radius: 18px;
+    font-size: 90px;
+    font-weight: 900;
+    color: #4a148c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+  }
+
+  .cell:hover {
+    background-color: #7e57c2;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+  }
+
+  #status {
+    margin-top: 30px;
+    font-size: 1.7rem;
+    font-weight: 700;
+    min-height: 45px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+    user-select: none;
+  }
+
+  #instructionBox {
+    margin-top: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+    min-height: 40px;
+    user-select: none;
+    display: none;
+  }
+
+  #resetBtn {
+    margin-top: 35px;
+    padding: 14px 45px;
+    font-size: 1.3rem;
+    border: none;
+    background: #512da8;
+    color: white;
+    border-radius: 35px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(81, 45, 168, 0.7);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    user-select: none;
+  }
+
+  #resetBtn:hover {
+    background: #673ab7;
+    transform: scale(1.07);
+    box-shadow: 0 14px 30px rgba(103, 58, 183, 0.9);
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    #game {
+      grid-template-columns: repeat(3, 90px);
+      grid-template-rows: repeat(3, 90px);
+      gap: 10px;
+      padding: 15px;
+    }
+    .cell {
+      font-size: 60px;
+      border-radius: 14px;
+    }
+    #resetBtn {
+      padding: 12px 30px;
+      font-size: 1rem;
+    }
+    #message {
+      width: 90vw;
+      font-size: 1rem;
+      padding: 12px 15px;
+    }
+    #adminInstructionBox {
+      font-size: 0.9rem;
+    }
+    #instructionBox {
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Tic Tac Toe</h1>
+
+<div id="adminInstructionLabel">Admin Instruction:</div>
+<div id="adminInstructionBox"></div>
+
+<div id="message"></div>
+
+<div id="game">
+  <div class="cell" data-index="0"></div>
+  <div class="cell" data-index="1"></div>
+  <div class="cell" data-index="2"></div>
+  <div class="cell" data-index="3"></div>
+  <div class="cell" data-index="4"></div>
+  <div class="cell" data-index="5"></div>
+  <div class="cell" data-index="6"></div>
+  <div class="cell" data-index="7"></div>
+  <div class="cell" data-index="8"></div>
+</div>
+
+<div id="status"></div>
+<div id="instructionBox"></div>
+<button id="resetBtn">Reset Game</button>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCtDWs_Ft0e2NcU-dtwaWPfy-gAXa0azQg",
+    authDomain: "tanzim-main-admin-app.firebaseapp.com",
+    databaseURL: "https://tanzim-main-admin-app-default-rtdb.firebaseio.com",
+    projectId: "tanzim-main-admin-app",
+    storageBucket: "tanzim-main-admin-app.appspot.com",
+    messagingSenderId: "12436676722",
+    appId: "1:12436676722:web:f066ffbc343f0117eea2eb",
+    measurementId: "G-QKK68SK6BN"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  const messageBox = document.getElementById('message');
+  const gameDiv = document.getElementById('game');
+  const statusDiv = document.getElementById('status');
+  const resetBtn = document.getElementById('resetBtn');
+  const instructionBox = document.getElementById('instructionBox');
+  const adminInstructionBox = document.getElementById('adminInstructionBox');
+  const cells = document.querySelectorAll('.cell');
+
+  // Game state
+  let board = ["", "", "", "", "", "", "", "", ""];
+  let currentPlayer = "X";
+  let gameActive = true;
+
+  const winningConditions = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  // Defaults
+  let appStatus = "on";
+  let adminMessage = "⚠️এ্যাপটি ডেভেলাপার দ্বারা বন্ধ করা হয়েছে।";
+
+  function checkAppStatusAndMessage() {
+    db.ref('tictactoe/admin').on('value', snapshot => {
+      const data = snapshot.val();
+      if (data) {
+        appStatus = data.appStatus || "on";
+        adminMessage = data.adminMessage || adminMessage;
+        const instruction = data.instruction || "";
+
+        // Admin Instruction box (উল্লেখযোগ্য স্থানে)
+        if (instruction.trim() !== "") {
+          adminInstructionBox.style.display = "block";
+          adminInstructionBox.textContent = instruction;
+        } else {
+          adminInstructionBox.style.display = "none";
+        }
+
+        if (appStatus === "off") {
+          messageBox.textContent = adminMessage;
+          messageBox.style.display = "block";
+          gameDiv.style.display = "none";
+          resetBtn.style.display = "none";
+          statusDiv.style.display = "none";
+          instructionBox.style.display = "none";
+          adminInstructionBox.style.display = "none";
+          gameActive = false;
+        } else {
+          messageBox.style.display = "none";
+          gameDiv.style.display = "grid";
+          resetBtn.style.display = "inline-block";
+          statusDiv.style.display = "block";
+          gameActive = true;
+
+          // (অতিরিক্ত instructionBox—খেলা সম্পর্কিত টেক্সট, যদি কোন দরকার হয়)
+          instructionBox.style.display = "none";
+
+          if (!gameActive) resetGame();
+        }
+      }
+    });
+  }
+
+  function handleCellClick(e) {
+    const index = e.target.getAttribute('data-index');
+    if (board[index] !== "" || !gameActive) return;
+
+    board[index] = currentPlayer;
+    e.target.textContent = currentPlayer;
+
+    if (checkWinner()) {
+      statusDiv.textContent = `Player ${currentPlayer} won! 🎉`;
+      statusDiv.style.color = "#ffeb3b";
+      gameActive = false;
+      return;
+    }
+
+    if (!board.includes("")) {
+      statusDiv.textContent = "It's a draw!";
+      statusDiv.style.color = "#bbb";
+      gameActive = false;
+      return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusDiv.textContent = `Player ${currentPlayer}'s turn`;
+    statusDiv.style.color = "#fff";
+  }
+
+  function checkWinner() {
+    return winningConditions.some(condition => {
+      const [a,b,c] = condition;
+      return board[a] && board[a] === board[b] && board[a] === board[c];
+    });
+  }
+
+  function resetGame() {
+    board = ["", "", "", "", "", "", "", "", ""];
+    currentPlayer = "X";
+    gameActive = true;
+    cells.forEach(cell => (cell.textContent = ""));
+    statusDiv.textContent = `Player ${currentPlayer}'s turn`;
+    statusDiv.style.color = "#fff";
+  }
+
+  resetBtn.addEventListener('click', resetGame);
+  cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+
+  // Initial state
+  statusDiv.textContent = `Player ${currentPlayer}'s turn`;
+  statusDiv.style.color = "#fff";
+
+  // Firebase listener
+  checkAppStatusAndMessage();
+</script>
+
+</body>
+</html>
